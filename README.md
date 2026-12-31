@@ -1,13 +1,13 @@
 # Persona 4 Golden — Peanuts Native Companion 简体中文 1.0.9
 
 - Game: Persona 4 Golden, TitleID 010062B01525C000 (single global ID: US/EU/JP/AS, languages incl. ZH), base v0 NSP 9.1G + update 1.0.2 (v131072, 010062B01525C800) NSZ, no DLC. ROM in ~/Downloads/P4G.
-- Companion: official igawa6/eden-duo-companions persona-4-golden-1.0.0 adapted, English unchanged, no localization yet (awaiting Gabrie order). Official zip 010062B01525C000-Persona4Golden-1.0.0.dsmod.zip, 377,215 bytes, SHA-256 3d0fc7eaad3574db0994997aa6a13c673fc551a24185ce2d56e6197f921333e5 (matches release page). Native module present, kept byte-identical (module SHA-256 3364a301ca982c8e43acd16d1fd4a6d30925742e94dfdcdf1607fc713c686631). Game version targeted: 1.0.2, main build 66b2b6d53549a6364a43f69e282e3882.
+- Companion: official igawa6/eden-duo-companions persona-4-golden-1.0.0 adapted; final 1.0.9 is Simplified Chinese localized (see version history below). Official zip 010062B01525C000-Persona4Golden-1.0.0.dsmod.zip, 377,215 bytes, SHA-256 3d0fc7eaad3574db0994997aa6a13c673fc551a24185ce2d56e6197f921333e5 (matches release page). Native module present, kept byte-identical (module SHA-256 3364a301ca982c8e43acd16d1fd4a6d30925742e94dfdcdf1607fc713c686631). Game version targeted: 1.0.2, main build 66b2b6d53549a6364a43f69e282e3882.
 - WARNING, touch writes the save: using healing items, changing equipment and changing Persona from the lower screen act on the running game and are written to the save on next save (official release notes). Back up the save first. The official package has no touch-write on/off setting, so none was added.
 - Adaptation (transform.py): official default canvas 1440x1080 -> 1280x960 (Lite+ 4:3), canvas_alt 1240x1080 when:narrow (Thor 8:7 auto) kept. All 1646 default rects and 624 wrap_widths scaled 8/9; official rect_alt/wrap_width_alt kept, missing alts (172 rect, 314 wrap) filled with official default values so Thor layout is exactly official. Shared pixel fields scaled 8/9: repeat_dy x95, row_h x4, line_gap x8, gap x2, bar_w x4, slice x389. Known limitation: runtime canvas_alt swap only swaps rect/wrap_width, so on Thor the shared fields run at 8/9 (repeat rows tighter, no overflow); text_scale unchanged (official same at both canvases, fit_text auto-fits). min_runtime 18->25 (canvas_alt needs runtime 25). manifest compact. Only manifest.json + package.json changed vs official. Version 1.0.1, filename 010062B01525C000-Persona4Golden-1.0.1.dsmod.zip, 369,464 bytes, SHA-256 c9ceb2953b3e970e93702ab9de282c3bd0b0367520c48194692006b122893703.
 - Host: peanutduo already supports 010062B01525C000 1.0.2 (release-titles.txt, games.tsv, games.json, peanuts_games.json, nxGames in app/gradle.properties, kit kits/games/010062B01525C000.tsv 1.0.1, profile games/010062B01525C000/game.tsv build v131072) — no new registration, no APK rebuild. Lite+ runs PeanutDuo 0.2.3.9 (versionCode 200309, verified via dumpsys). Uncommitted changes in peanuts-duo-fullscreen tree left untouched.
 - Game pack (build-game.sh): scripts/peanuts-build.sh base NSP + update NSZ --nup game/ --update 131072, BUILD_EXIT=0, shaders 26 ok 26/26 (ps 18/18, vs 8/8), android-pack 30.9 MiB, .nup Persona 4 Golden [010062B01525C000][v131072].nup 9,726,438,483 bytes + .png 177,174 bytes.
 - Install: game folder to TF /storage/9CDB-62BE/Peanut Roms/Persona 4 Golden/ (.nup + .png + 010062B01525C000-work/), companion zip to /sdcard/Download/Companion/, Install from file, do not rename. Not bundled in APK, installed dir untouched.
-- Unverified: real-device launch, lower screen, Install button flip, Thor layout. Source stays on Ubuntu /opt/peanuts-work/p4g-src/, not uploaded, pending device pass. Do not clear residuals yet.
+- Final: Gabrie confirmed 1.0.9 looks normal on Lite+ (2026-12-31); Thor layout unverified. Touch writes save, back up first.
 
 ## 1.0.2 language gate removed (2026-12-31)
 
@@ -47,3 +47,7 @@ Gabrie 实机 1.0.8：地点没汉化、装备页名字没了只有说明、任�
 
 ## 最终状态 (2026-12-31)
 Gabrie 实机确认 1.0.9 看上去正常，下令源代码全部上传 GitHub。Thor 布局仍未实机验证；繁体中文显示不正确（解码按简中 GB 序）；地点映射表外英文名仍显示英文。touch 写存档警告不变：下屏用治疗道具、换装备、换 Persona 直接作用于运行中的游戏，下次存档即写入，先备份存档。成品包 dist/010062B01525C000-Persona4Golden-1.0.9.dsmod.zip 399135 字节 SHA-256 4ede68233b522a777eed3600e24a80afefe16c4a4501d9395e1ffbc3b576c62b。重编字节一致性不保证。
+
+## 许可
+
+GPL-3.0，见 LICENSE。基于 igawa6/eden-duo-companions 官方包修改，上游项目同为 GPL-3.0。
