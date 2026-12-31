@@ -1,0 +1,11 @@
+game/
+build-android/
+build-linux/
+build-native-android/
+*.log
+nup-*.txt
+push-game.sh
+__pycache__/
+*.pyc
+dist/*
+!dist/010062B01525C000-Persona4Golden-1.0.9.dsmod.zip
